@@ -1,0 +1,122 @@
+[gd_scene load_steps=3 format=3 uid="uid://forest_path"]
+
+[ext_resource type="Script" path="res://scripts/map/ForestPath.gd" id="1_forest"]
+[ext_resource type="Script" path="res://scripts/character/Player.gd" id="2_player"]
+
+[node name="ForestPath" type="Node2D"]
+script = ExtResource("1_forest")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0.15, 0.25, 0.15, 1)
+
+[node name="Trees" type="Node2D" parent="."]
+
+[node name="Tree1" type="ColorRect" parent="Trees"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 60.0
+offset_bottom = 80.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="Tree2" type="ColorRect" parent="Trees"]
+offset_left = 100.0
+offset_top = 50.0
+offset_right = 140.0
+offset_bottom = 110.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="Tree3" type="ColorRect" parent="Trees"]
+offset_left = 500.0
+offset_top = 30.0
+offset_right = 540.0
+offset_bottom = 90.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="Tree4" type="ColorRect" parent="Trees"]
+offset_left = 580.0
+offset_top = 100.0
+offset_right = 620.0
+offset_bottom = 160.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="Tree5" type="ColorRect" parent="Trees"]
+offset_left = 50.0
+offset_top = 380.0
+offset_right = 90.0
+offset_bottom = 440.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="Tree6" type="ColorRect" parent="Trees"]
+offset_left = 550.0
+offset_top = 350.0
+offset_right = 590.0
+offset_bottom = 410.0
+color = Color(0.2, 0.4, 0.2, 1)
+
+[node name="Path" type="ColorRect" parent="."]
+offset_left = 280.0
+offset_top = 0.0
+offset_right = 360.0
+offset_bottom = 480.0
+color = Color(0.35, 0.3, 0.2, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(320, 420)
+script = ExtResource("2_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+modulate = Color(0.8, 0.6, 0.4, 1)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 8)
+
+[node name="InteractionRay" type="RayCast2D" parent="Player"]
+target_position = Vector2(0, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 480
+
+[node name="Enemies" type="Node2D" parent="."]
+
+[node name="Events" type="Node2D" parent="."]
+
+[node name="Treasures" type="Node2D" parent="."]
+
+[node name="ExitToVillage" type="Area2D" parent="."]
+position = Vector2(320, 460)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToVillage"]
+
+[node name="ExitToTown" type="Area2D" parent="."]
+position = Vector2(320, 20)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExitToTown"]
+
+[node name="UILayer" type="CanvasLayer" parent="."]
+layer = 5
+
+[node name="MapNameLabel" type="Label" parent="UILayer"]
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 32.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.8)
+theme_override_font_sizes/font_size = 16
+text = "森の道"
+
+[node name="HintLabel" type="Label" parent="UILayer"]
+offset_left = 16.0
+offset_top = 448.0
+offset_right = 624.0
+offset_bottom = 472.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.6)
+theme_override_font_sizes/font_size = 12
+text = "WASD: 移動 | Z: 決定 | C: メニュー | 敵に触れると戦闘"

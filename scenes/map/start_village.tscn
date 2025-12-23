@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://start_village"]
+
+[ext_resource type="Script" path="res://scripts/map/StartVillage.gd" id="1_village"]
+[ext_resource type="Script" path="res://scripts/character/Player.gd" id="2_player"]
+
+[node name="StartVillage" type="Node2D"]
+script = ExtResource("1_village")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 640.0
+offset_bottom = 480.0
+color = Color(0.2, 0.35, 0.2, 1)
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(320, 320)
+script = ExtResource("2_player")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+modulate = Color(0.8, 0.6, 0.4, 1)
+scale = Vector2(2, 2)
+texture = ExtResource("2_player")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 8)
+shape = SubResource("RectangleShape2D_placeholder")
+
+[node name="InteractionRay" type="RayCast2D" parent="Player"]
+target_position = Vector2(0, 32)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="Player"]
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+zoom = Vector2(1, 1)
+limit_left = 0
+limit_top = 0
+limit_right = 640
+limit_bottom = 480
+
+[node name="TestNPC" type="CharacterBody2D" parent="."]
+position = Vector2(400, 240)
+
+[node name="Sprite2D" type="Sprite2D" parent="TestNPC"]
+modulate = Color(0.4, 0.4, 0.8, 1)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TestNPC"]
+
+[node name="HintLabel" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 440.0
+offset_right = 620.0
+offset_bottom = 470.0
+theme_override_colors/font_color = Color(1, 1, 1, 0.7)
+theme_override_font_sizes/font_size = 12
+text = "WASD/矢印キー: 移動 | Z: 決定 | X: キャンセル | C: メニュー"

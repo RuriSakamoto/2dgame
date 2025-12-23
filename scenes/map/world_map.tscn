@@ -1,0 +1,81 @@
+[gd_scene load_steps=2 format=3 uid="uid://world_map"]
+
+[ext_resource type="Script" path="res://scripts/map/WorldMap.gd" id="1_worldmap"]
+
+[node name="WorldMap" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_worldmap")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.2, 0.15, 1)
+
+[node name="PathLines" type="Node2D" parent="."]
+
+[node name="MapContainer" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cursor" type="Sprite2D" parent="."]
+position = Vector2(100, 270)
+scale = Vector2(0.5, 0.5)
+
+[node name="InfoPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 380.0
+offset_right = 624.0
+offset_bottom = 464.0
+
+[node name="LocationName" type="Label" parent="InfoPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 300.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 20
+text = "ロケーション名"
+
+[node name="LocationDesc" type="Label" parent="InfoPanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 40.0
+offset_right = 590.0
+offset_bottom = 76.0
+theme_override_font_sizes/font_size = 14
+text = "説明文"
+autowrap_mode = 2
+
+[node name="TitleLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 8.0
+offset_right = 200.0
+offset_bottom = 36.0
+theme_override_font_sizes/font_size = 18
+text = "ワールドマップ"
+
+[node name="HintLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 400.0
+offset_top = 8.0
+offset_right = 624.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 12
+theme_override_colors/font_color = Color(0.7, 0.7, 0.7, 1)
+text = "Z: 移動 / C: メニュー"
+horizontal_alignment = 2

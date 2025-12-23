@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3 uid="uid://battle_scene"]
+
+[ext_resource type="Script" path="res://scripts/battle/Battle.gd" id="1_battle"]
+
+[node name="Battle" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_battle")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.15, 0.15, 0.2, 1)
+
+[node name="EnemyContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -150.0
+offset_top = 80.0
+offset_right = 150.0
+offset_bottom = 200.0
+grow_horizontal = 2
+theme_override_constants/separation = 32
+alignment = 1
+
+[node name="TargetCursor" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(320, 100)
+
+[node name="CommandPanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 320.0
+offset_right = 180.0
+offset_bottom = 464.0
+
+[node name="CommandList" type="VBoxContainer" parent="CommandPanel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 156.0
+offset_bottom = 136.0
+theme_override_constants/separation = 4
+
+[node name="MessagePanel" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 16.0
+offset_top = 320.0
+offset_right = 624.0
+offset_bottom = 400.0
+
+[node name="MessageLabel" type="RichTextLabel" parent="MessagePanel"]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 592.0
+offset_bottom = 64.0
+theme_override_font_sizes/normal_font_size = 16
+text = ""
+
+[node name="PartyStatusPanel" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 340.0
+offset_top = 320.0
+offset_right = 624.0
+offset_bottom = 464.0
+
+[node name="PartyStatusList" type="VBoxContainer" parent="PartyStatusPanel"]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 276.0
+offset_bottom = 136.0
+theme_override_constants/separation = 4
